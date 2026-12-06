@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#173831">
+  <meta name="description" content="2026 年 12 月 6 日第七天课程笔记，涵盖 Vibe Coding、江湖有拍、网页乐器、手机桌宠、DeepSeek Harness 和喵伴硬件。">
+  <title>第七天课程笔记 · Vibe Coding 与 AI 硬件</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2eb;
+      --sheet: #fffdf8;
+      --ink: #202c28;
+      --muted: #506059;
+      --green: #245d4f;
+      --forest: #173831;
+      --line: #d9ded2;
+      --wash: #ebf1e9;
+      --serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.78 var(--sans); }
+    a { color: var(--green); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid #a05129; outline-offset: 4px; }
+    .shell { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+    .hero { padding: 45px 0 48px; background: var(--forest); color: #f6f7ed; border-bottom: 5px solid #b5c49c; }
+    .hero time { color: #d0dbca; font-size: .88rem; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); }
+    h1 { margin-top: 9px; font-size: clamp(2.15rem, 5vw, 4.1rem); letter-spacing: -.035em; line-height: 1.18; }
+    .hero p { max-width: 43em; margin-top: 14px; color: #e0e9dc; font-size: 1.06rem; }
+    .layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); align-items: start; gap: 26px; padding-block: 28px; }
+    nav { position: sticky; top: 22px; min-width: 0; }
+    nav h2 { margin: 0 8px 6px; color: var(--muted); font: 700 .92rem/1.4 var(--sans); }
+    nav ul { list-style: none; margin: 0; padding: 0; }
+    nav a { display: flex; align-items: center; min-height: 44px; padding: 7px 8px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); line-height: 1.36; }
+    nav a:hover { color: var(--green); background: var(--wash); }
+    main { min-width: 0; }
+    section { padding: clamp(20px, 3.6vw, 37px); margin-bottom: 17px; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 17px; }
+    section:last-child { margin-bottom: 0; }
+    h2 { margin-bottom: 11px; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.28; }
+    h3 { margin-top: 21px; margin-bottom: 5px; font-size: 1.05rem; line-height: 1.48; }
+    p + p { margin-top: 9px; }
+    ol, ul { margin: 7px 0 0; padding-inline-start: 1.35em; }
+    li + li { margin-top: 5px; }
+    .lead, blockquote { margin: 11px 0; padding: 10px 13px; border-inline-start: 3px solid #578475; background: var(--wash); }
+    .lead { color: #233e34; font-weight: 650; }
+    blockquote { color: #27473c; }
+    .source { margin-top: 16px; color: var(--muted); font-size: .86rem; }
+    .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 12px 0; }
+    .strip div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+    .strip dt { font-weight: 740; color: var(--green); }
+    .strip dd { margin: 3px 0 0; }
+    .assignment { background: var(--wash); }
+    kbd { padding: .1em .35em; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); font: .88em var(--sans); white-space: nowrap; }
+    @media (max-width: 730px) {
+      .shell { width: calc(100% - 28px); }
+      .hero { padding: 30px 0 32px; }
+      .layout { display: block; padding-block: 17px; }
+      nav { position: static; margin-bottom: 17px; }
+      nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 9px; }
+      .strip { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body, .hero, section, .assignment { background: #fff; color: #171717; }
+      .hero { padding: 10px 0 15px; }
+      .hero time, .hero p { color: #333; }
+      .shell { width: 100%; }
+      .layout { display: block; padding: 9px 0; }
+      nav { display: none; }
+      section { border: 0; padding: 12px 0; }
+      h2, h3 { break-after: avoid; }
+      blockquote, .strip div { break-inside: avoid; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <time datetime="2026-12-06">2026 年 12 月 6 日 · 第七天课程</time>
+      <h1>Vibe Coding 与 AI 硬件</h1>
+      <p>改造「江湖有拍」，把电脑钢琴做成手机可用的产品，再给喵伴配置语音、记忆和知识库。</p>
+    </div>
+  </header>
+  <div class="shell layout">
+    <nav aria-label="课程笔记目录">
+      <h2>目录</h2>
+      <ul>
+        <li><a href="#vibe">Vibe Coding 与软件三层</a></li>
+        <li><a href="#beats">改造「江湖有拍」</a></li>
+        <li><a href="#piano">从钢琴原型到手机上线</a></li>
+        <li><a href="#pet">小魔女桌宠</a></li>
+        <li><a href="#harness">DeepSeek Harness 工作台</a></li>
+        <li><a href="#hardware">喵伴与 AI 硬件</a></li>
+        <li><a href="#assignment">课堂作业与验收</a></li>
+        <li><a href="#sources">原始记录</a></li>
+      </ul>
+    </nav>
+    <main>
+      <section id="vibe">
+        <h2>Vibe Coding 与软件三层</h2>
+        <p class="lead">把想做的东西讲成一段可体验的流程，让 AI 出第一版，亲手试用，再把发现的问题写成下一轮修改指令。</p>
+        <p>开场复习了豆包、Codex、Muse、LibTV 等工具，以及生图、生视频和音乐 MV 的创作经验。今天把同样的自然语言沟通用在软件上，从可试玩的小样做起，逐步做成能分享的产品。</p>
+        <p>三九老师用「许愿式编程」解释 Vibe Coding。描述对象、用途、操作和预期反馈，就能从一个模糊想法开始做原型。比如，想做钢琴，可以先说明要什么音色、用触控板还是键盘、弹的时候应听见什么。试用后再把「不顺手」具体成「划过白键会漏音」或「手停在键上也会重复响」。截图和复现步骤能让 AI 更快定位。这个词由 Andrej Karpathy 于 2025 年 2 月提出。<a href="https://x.com/karpathy/status/1886192184808149383">Karpathy 的原帖</a></p>
+        <h3>课堂用三层来拆需求</h3>
+        <dl class="strip">
+          <div><dt>视觉</dt><dd>页面、角色、图标、颜色和布局。比如外卖首页看起来怎样。</dd></div>
+          <div><dt>交互</dt><dd>用户怎么操作，系统怎么响应。比如选菜、加购、下单。</dd></div>
+          <div><dt>数据</dt><dd>产品读写的信息和素材。比如订单历史、琴键音色、角色状态。</dd></div>
+        </dl>
+        <p>三层拆开描述和验收，改背景时就能单独检查音频和拖拽有没有受影响。软件本质上是让机器完成任务的指令与规则。课堂按运行环境举了五类例子，分别是手机和平板里的 App、电脑上有独立窗口的桌面软件、浏览器中的 Web 应用、设备里的嵌入式软件，以及运行接口等后台任务的服务端程序。</p>
+        <p class="source">飞书上午记录 00:22–15:30，录音笔 15:18。</p>
+      </section>
+
+      <section id="beats">
+        <h2>改造「江湖有拍」</h2>
+        <p>课堂拿一个开源混音小游戏练手。台上约 7 个角色，下面约 20 个声音物件，分成 4 类。把物件拖给角色，就会叠加一条循环声部。暂停、移除或清空声部，也是操作的一部分。</p>
+        <ol>
+          <li>在 Codex 新建聊天，贴入课堂提供的 GitHub 仓库链接，请它下载并打开。先试玩拖拽、播放和暂停，确认原项目能用。课上也示范了额度吃紧时降低模型档位、按需关闭加速。</li>
+          <li><strong>换音频。</strong>请 AI 查原项目的格式、速度和循环长度。课堂示例是 MP3 或 WAV、95 BPM、8 拍，约 5 秒。可换成自己做的节拍或环境声，逐个试听循环接缝和多轨叠加。</li>
+          <li><strong>换角色。</strong>截图指明角色和槽位，补上角色搭配物件后的状态。检查配件出现的位置、大小和触发关系。</li>
+          <li><strong>换背景。</strong>先查原图尺寸和站位，再生成预览。擂台改成城堡或其他场景时，要写清角色能站在什么位置、地面透视和前后层次。角色、配件、背景和图标整体看一遍再换。</li>
+        </ol>
+        <p>展示里有花盆微缩景观配白噪音、哪吒题材角色、牛仔木工和迷你吉他等思路。试玩暴露了旧标识残留、角色配件触发失灵、某条音轨一直叫等问题。好的验收方式是从放上物件开始，走一遍「出现外观 → 发声 → 停止或移除」。</p>
+        <blockquote>先出一张新场景预览和一张角色卡。参照原来的舞台站位，标出七个角色的落脚点。我确认后再换素材，完成后逐个试拖拽、暂停和移除。</blockquote>
+        <p class="source">飞书上午记录 16:28–约 01:17，录音笔 15:18。</p>
+      </section>
+
+      <section id="piano">
+        <h2>从钢琴原型到手机上线</h2>
+        <p class="lead">想清楚 → 做出可用原型 → 试用和改动 → Git 存档 → 部署分享。</p>
+        <h3>先做一台能弹的电脑钢琴</h3>
+        <p>第一版要写明音色、键数或音域，以及点击、滑过、实体键盘等弹奏方式。跑起来后分别检查白键、黑键、连续滑奏和键盘映射，再调页面。课堂展示里有的琴只用鼠标能弹，后来发现要启用键盘或按页面提示使用对应按键。</p>
+        <h3>隔空弹奏从一根食指做起</h3>
+        <p>打开摄像头权限，识别手部位置，将食指与画面上的琴键对应，再决定哪种动作触发声音。课上把黑键和白键分区，并设安全区，手悬停或横移时不响，向下跨过触发线时发声。乱响就调触发与灵敏度，按了没响就查识别或授权，指一键响另一键就核对映射区域。</p>
+        <h3>分清存档、仓库和发布</h3>
+        <ul>
+          <li><strong>Git 提交</strong>保存可回溯的版本。把跑通的节点存下来，后面可以定位或恢复，长聊天里也有具体版本可找。</li>
+          <li><strong>GitHub 仓库</strong>保存代码、说明和版本历史。把代码推上去之后，再选择发布方式生成可体验的网址。</li>
+          <li><strong>产品网址</strong>是用户的入口。单独发送一个 HTML 文件也可交付独立预览。若希望用户共享记录或跨设备同步，需要另行设计数据存储。</li>
+        </ul>
+        <h3>课堂部署流程</h3>
+        <ol>
+          <li>课堂先试过 Vercel，考虑到现场访问情况，随后改用国内版 WorkBuddy 演示。按课堂链接打开国内版，用微信扫码登录。</li>
+          <li>在 Codex 的项目菜单选择「在 Finder 中显示」。在 Finder 选中项目文件夹，用 <kbd>⌘⌥C</kbd> 复制路径，贴到 WorkBuddy 新任务。</li>
+          <li>说清项目名和目标，例如「把这个文件夹里的电脑钢琴部署成可分享的网站，给我访问地址」。部署完成后用另一台设备打开链接，走一遍主要功能。</li>
+        </ol>
+        <h3>用手机真实操作一遍</h3>
+        <p>沿用钢琴音色，把键鼠交互改成触摸与滑动，加大触控区，减少小屏上的按钮。横屏琴需要检查旋转锁定。手机没声时先看系统静音和页面的播放状态。iPhone 用 Safari 打开正式链接，经分享菜单添加到主屏幕。安卓使用系统浏览器提供的入口，菜单名称可能不同。课堂观察到微信内置页和手机浏览器的操作入口有区别。</p>
+        <p class="source">飞书上午记录约 01:17–02:34，录音笔 15:18。</p>
+      </section>
+
+      <section id="pet">
+        <h2>小魔女桌宠</h2>
+        <p>下午的实操把三层拆解用在桌宠上。小魔女示例讨论了摸头、捏脸、比心、熬药和塔罗抽牌。先选一个动作跑通，再补声音、背景和其他互动。课堂也演示了把参考图和参考网页交给 AI，先看手机界面的预览，再调比例、按钮位置和角色衔接。</p>
+        <ul>
+          <li><strong>数据与状态。</strong>准备角色静态图、各动作的短素材、抽牌数据和台词规则。抽牌示例包含正逆位和一句提示。</li>
+          <li><strong>操作链路。</strong>按钮触发动作，动作结束后回到待机。抽牌可以做成「点击 → 魔女做抽牌动作 → 展示牌和一句提示 → 点击收起」。</li>
+          <li><strong>表现方式。</strong>眨眼、捏脸这类角色动态，可以用参考图在 LibTV 等工具生成几秒短片，抠出角色再贴回界面。提供原图、9:16 目标比例、动作范围和要保留的裙摆或花瓣等元素，避免角色与背景断层。</li>
+          <li><strong>语音与模型。</strong>固定反馈用预设素材就能跑通。自由对话涉及语言模型，朗读回复可再接文本转语音。课堂讨论了在 WorkBuddy 环境里使用已有模型，以及独立项目通过 API 接入模型的做法。</li>
+        </ul>
+        <p>实际迭代里遇到了眨眼不自然、人物比例改变、裙摆与底部面板之间有缝等情况。课堂先把最小版本发到手机上，把细节留到下一轮校对。</p>
+        <p class="source">飞书上午记录 02:34–02:52、下午记录 00:09–约 01:01 及 01:52 附近。</p>
+      </section>
+
+      <section id="harness">
+        <h2>DeepSeek Harness 工作台</h2>
+        <p>课堂用小红书数据分析和虚拟乐队工作台演示自定义工具。对话窗口用来试项目，侧边栏用来留常用入口。也可以围绕编导、运营等自己的工作，要求 AI 按用途找候选 GitHub 项目，并附仓库链接和用途。</p>
+        <ol>
+          <li>在 DeepSeek Harness 新开对话，把选中的 GitHub 链接贴进去，请它下载并打开。</li>
+          <li>先试一次真实任务，检查页面、数据和主要按钮。以小红书分析为例，先试能否登入和走完分析流程。</li>
+          <li>确定要反复使用后，再说「给我安装到侧边栏」，核对退出对话后是否还能从入口再次打开。</li>
+        </ol>
+        <p>这节加课也为后续额度紧张时提供了备用工作台。现场按项目不同展示了登录和权限提示，具体入口以实际项目为准。</p>
+        <p class="source">飞书下午记录约 01:06–01:39，录音笔 17:22《GitHub 项目：先试用，再装进侧边栏》。</p>
+      </section>
+
+      <section id="hardware">
+        <h2>喵伴与 AI 硬件</h2>
+        <p>老师用小智语音机器人与大号机器人拆解说明嵌入式系统。硬件负责采集、计算与执行，固件规定设备怎样工作。语音输入经过麦克风和音频处理进入 ESP32 主控，设备用 Wi‑Fi 或蓝牙与外部通信，通过扬声器、屏幕或指示灯反馈。</p>
+        <h3>设备配网与角色</h3>
+        <ol>
+          <li>开机，按课堂说明从微信小程序扫码，完成手机蓝牙连接和 Wi‑Fi 配网，再确认设备绑定。现场遇到配网失败时，试用 2.4 GHz Wi‑Fi 或手机热点。iPhone 热点开启「最大兼容性」，安卓热点选择 2.4 GHz。</li>
+          <li>先用唤醒词验证收音、联网和回话。确认设备能稳定对话后，进入小程序的角色卡，查看或调整模型、声音和角色设定。</li>
+          <li>在「精灵」或角色设置里录入声纹，用实际对话检查现场多人说话时的回应。记忆可分短期和长期，按角色需要配置。</li>
+        </ol>
+        <h3>用课堂 Skill 连接桌面 AI</h3>
+        <ol>
+          <li>从课件下载 Skill 压缩包，给 Codex 等课堂用的桌面 AI 安装。打开它返回的本地控制台，找到「小智 MCP 桥接设置」。</li>
+          <li>在手机小程序打开当前角色卡，从「更多设置」进入 MCP 服务配置，复制对应角色的接入点并填到控制台。保存后核对设备与角色匹配，再用一条简单的语音指令试连。</li>
+          <li>课堂遇到过请求显示未授权、MCP 连不上、角色 ID 不一致。排查时分别看设备是否绑定、接入点是否属于当前角色、角色配置是否已保存同步，再看桌面控制台的连接状态。</li>
+        </ol>
+        <h3>人设、记忆和知识库</h3>
+        <p>人设规定说话和做事的方式，记忆保留对话里需要延续的信息，知识库提供可查询的资料。课堂用「大冰的小屋」相关资料做例子，把资料交给安装 Skill 的对话导入知识库，再用真实问题检查是否回答到了资料里的内容。也可以从小程序的角色页检查知识库是否已绑定。</p>
+        <p class="source">飞书下午记录约 01:39–02:10、02:54–03:59，录音笔 17:22 补充晚间设备领取安排。</p>
+      </section>
+
+      <section class="assignment" id="assignment">
+        <h2>课堂作业与验收</h2>
+        <p><strong>手机桌宠或手机乐器，二选一。</strong>交一个手机浏览器里能打开、能操作的正式链接。课上口头安排约一小时，15:19 开始，16:20 收作业。</p>
+        <ul>
+          <li><strong>桌宠</strong>先定义角色和预设状态。亲手验证至少一项主要互动能触发、能展示反馈、能回到待机。</li>
+          <li><strong>乐器</strong>先定义音色、和弦或谱，再设计触摸。课堂的口袋吉他参考是左侧按和弦、右侧拨弦。收作业前用真机检查触摸和发声。</li>
+          <li><strong>交付</strong>完成部署后从外部入口打开链接，检查页面、核心按钮和音视频。想继续迭代时，回到原项目改动、存档并重新部署。</li>
+        </ul>
+        <p class="source">飞书上午记录 02:33:46–02:36:28，录音笔 15:18。</p>
+      </section>
+
+      <section id="sources">
+        <h2>原始记录</h2>
+        <ul>
+          <li>飞书《12 月 6 日硬件》上午 9:38 开始，记录时长 2 小时 52 分 50 秒。</li>
+          <li>同一文档的下午记录从 15:44 开始，记录时长 4 小时。</li>
+          <li>微信输入法录音笔 15:18《Vibe Coding 实战课：从许愿到上线自己的产品》，以及 17:22《GitHub 项目：先试用，再装进侧边栏》。16:51 另有一条简短转写，主要是现场确认步骤和界面变色。</li>
+        </ul>
+        <p class="source">章节里的时分秒为飞书转写相对时间，录音笔条目按应用列表显示的时间标注。课程口述与自动转写互相核对，重复的课堂内容合并呈现。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
